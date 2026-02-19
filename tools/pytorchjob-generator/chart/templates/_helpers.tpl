@@ -179,11 +179,11 @@ command:
       {{- end }}
       {{- if .Values.mainProgram }}
       {{- if gt ( int .Values.numGpusPerPod ) 0 }}
-      echo executing: torchrun --nnodes=${WORLD_SIZE} --node_rank=${RANK} --nproc_per_node={{ .Values.numGpusPerPod }} --rdzv_id=101 --rdzv_endpoint="${MASTER_ADDR}:${MASTER_PORT}" {{ .Values.mainProgram }}
-      torchrun --nnodes=${WORLD_SIZE} --node_rank=${RANK} --nproc_per_node={{ .Values.numGpusPerPod }} --rdzv_id=101 --rdzv_endpoint="${MASTER_ADDR}:${MASTER_PORT}" {{ .Values.mainProgram }}
+      echo executing: python -m torch.distributed.run --nnodes=${WORLD_SIZE} --node_rank=${RANK} --nproc_per_node={{ .Values.numGpusPerPod }} --rdzv_id=101 --rdzv_endpoint="${MASTER_ADDR}:${MASTER_PORT}" {{ .Values.mainProgram }}
+      python -m torch.distributed.run --nnodes=${WORLD_SIZE} --node_rank=${RANK} --nproc_per_node={{ .Values.numGpusPerPod }} --rdzv_id=101 --rdzv_endpoint="${MASTER_ADDR}:${MASTER_PORT}" {{ .Values.mainProgram }}
       {{- else }}
-      echo executing: torchrun --nnodes=${WORLD_SIZE} --node_rank=${RANK} --rdzv_id=101 --rdzv_endpoint="${MASTER_ADDR}:${MASTER_PORT}" {{ .Values.mainProgram }}
-      torchrun --nnodes=${WORLD_SIZE} --node_rank=${RANK} --rdzv_id=101 --rdzv_endpoint="${MASTER_ADDR}:${MASTER_PORT}" {{ .Values.mainProgram }}
+      echo executing: python -m torch.distributed.run --nnodes=${WORLD_SIZE} --node_rank=${RANK} --rdzv_id=101 --rdzv_endpoint="${MASTER_ADDR}:${MASTER_PORT}" {{ .Values.mainProgram }}
+      python -m torch.distributed.run --nnodes=${WORLD_SIZE} --node_rank=${RANK} --rdzv_id=101 --rdzv_endpoint="${MASTER_ADDR}:${MASTER_PORT}" {{ .Values.mainProgram }}
       {{- end }}
       {{- end }}
 {{- end -}}
@@ -207,6 +207,12 @@ volumeMounts:
     {{- range $volume := .Values.volumes }}
     - name: {{ required "Missing 'name' in 'volumes' list element" $volume.name }}
       mountPath: {{ required "Missing 'mountPath' in 'volumes' list element" $volume.mountPath }}
+      {{- if $volume.subPath }}
+      subPath: {{ $volume.subPath }}
+      {{- end }}
+      {{- if $volume.readOnly }}
+      readOnly: {{ $volume.readOnly }}
+      {{- end }}
     {{- end }}
     {{- if .Values.sshGitCloneConfig }}
     - name: private-ssh-git-deploy-key

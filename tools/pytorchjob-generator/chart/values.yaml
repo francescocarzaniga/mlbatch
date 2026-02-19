@@ -147,12 +147,12 @@ setupCommands: # <optional, default=[]>
 
 # Main PyTorch Program
 #
-#    Single command to be fed to `torchrun`. Use setupCommands instead
-#    if main program should be executed with any entry-point other than `torchrun`
+#    Single command to be fed to `torch.distributed.run`. Use setupCommands instead
+#    if main program should be executed with any entry-point other than `torch.distributed.run`
 #    e.g. `fairseq`, `colossialai`, `torch.distributed.launch` ...
 #
-# -- (string) Name of the PyTorch program to be executed by `torchrun`. Please provide your program name here and NOT in "setupCommands" as this helm template provides the necessary "torchrun" arguments for the parallel execution. WARNING: this program is relative to the current path set by change-of-directory commands in "setupCommands".
-# If no value is provided; then only `setupCommands` are executed and torchrun is elided.
+# -- (string) Name of the PyTorch program to be executed by `torch.distributed.run`. Please provide your program name here and NOT in "setupCommands" as this helm template provides the necessary "torch.distributed.run" arguments for the parallel execution. WARNING: this program is relative to the current path set by change-of-directory commands in "setupCommands".
+# If no value is provided; then only `setupCommands` are executed and torch.distributed.run is elided.
 # @section -- Workload Specification
 mainProgram: # <optional, default="">
 
